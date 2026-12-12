@@ -29,6 +29,10 @@ description = "Basil Labib is an AI safety researcher (IIT Delhi CS, M.Tech) wri
 [menu]
   # The theme's nav renders "Home" first, then these by weight.
   [[menu.main]]
+    name = "research"
+    url = "/publications/"
+    weight = 5
+  [[menu.main]]
     name = "tech"
     url = "/series/tech/"
     weight = 10
