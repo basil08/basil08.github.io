@@ -98,12 +98,11 @@ Yes! I think there are very few places were smart people gather and exchange kno
 
 I have my lecture notes and a ton of side projects that I wish to build up on - writing a type inference engine for a STLC, writing my own theorem prover, reinvigorating my love for distributed systems and implementing some of the more famous protocols like Paxos and Raft maybe. In other words, I have a lot of work to do!
 
+PS: If you are interested in the material, it's all [available online][2].
 
-
+{{<youtube id="zwv9Mpkr2gI">}}
  
-
-
-
 
 [0]: https://fplaunchpad.org/winter-school-2026/
 [1]: https://en.wikipedia.org/wiki/The_Library_of_Babel
+[2]: https://www.youtube.com/@fp_launchpad/streams
