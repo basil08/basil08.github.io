@@ -1,7 +1,7 @@
 baseURL = "https://basillabib.com/"
 title = "Basil Labib"
 theme = "hugo-bearneo"
-languageCode = "en-us"
+locale = "en-us"
 enableEmoji = true
 copyright = "© 2020–2026 Basil Labib."
 description = "Basil Labib is an AI safety researcher (IIT Delhi CS, M.Tech) writing about machine learning, interpretability, books, films and travel."
@@ -101,9 +101,6 @@ description = "Basil Labib is an AI safety researcher (IIT Delhi CS, M.Tech) wri
     hideMadeWithLine = false
     hideCopyright = false
     hideSitemap = false
-
-  # static/mood.json is still refreshed daily by .github/workflows (see "Fetch mood").
-  # Nothing in the theme reads it yet -- kept intact for a later integration.
 
   # --- Comments ---
   # provider: "cusdis" | "gitalk" | "none"

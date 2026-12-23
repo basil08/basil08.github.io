@@ -15,6 +15,7 @@ submodule at `themes/hugo-bearneo` and is never edited in place.
 |---|---|
 | `layouts/index.html` | Homepage. Plain text, one section after another. Prose is edited here; the *Tech*, *Writing* and *Travel* lists are generated. |
 | `layouts/_default/single.html` | Posts and pages: title, date, tags, series links, author card, comments. |
+| `layouts/_default/baseof.html`, `rss.xml` | Theme copies using `.Site.Language.Locale`; the theme's `.Site.LanguageCode` was removed in Hugo 0.173. |
 | `layouts/_default/list.html` | Section, tag and series listings (grouped by year, with client-side search). |
 | `layouts/partials/custom_head.html` | Theme extension point: analytics, `assets/css/custom.css`, MathJax. |
 | `layouts/partials/header.html` | Theme header plus the light/dark switch. |
@@ -111,27 +112,9 @@ MathJax loads only on pages that use the `mj/b` (display) or `mj/i` (inline)
 shortcodes, or that set `math: true` in front matter. `$…$` and `$$…$$` are both
 configured as delimiters.
 
-## Mood / colour theming
-
-Not currently wired into the theme. The nightly workflow still refreshes
-`static/mood.json` from the mood API so the data keeps flowing; the front end
-ignores it for now.
-
-<details>
-<summary>How the pipeline works</summary>
-
-Every day at midnight UTC, GitHub Actions:
-
-1. Queries the mood API: `GET http://43.205.80.119:4235/api/mood`
-2. The API returns `{ "mood": "sunny" | "cloudy" | "thunderstorm" | "hot" }`
-3. Writes `static/mood.json` as `{ "weather": "<value>" }` before the Hugo build
-4. Builds and deploys
-
-If the API is unreachable (timeout > 10s or HTTP error), the build falls back to
-`"sunny"`.
-</details>
-
 ## Local development
+
+Use Hugo 0.173.0, the version pinned in `.github/workflows/gh-pages.yml`.
 
 ```bash
 git submodule update --init --recursive
@@ -143,4 +126,3 @@ hugo server -D
 Handled by `.github/workflows/gh-pages.yml`:
 
 - On every push to `main`
-- Daily at midnight UTC

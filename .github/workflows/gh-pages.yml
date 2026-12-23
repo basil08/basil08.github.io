@@ -8,36 +8,27 @@ on:
   repository_dispatch:
     branches:
       - main
-  schedule:
-    - cron: '0 0 * * *'  # Daily at midnight UTC — fetches fresh mood then rebuilds
 
 jobs:
   deploy:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
 
-      - name: Fetch mood
-        run: |
-          MOOD=$(curl -sf --max-time 10 http://43.205.80.119:4235/api/mood \
-            | jq -r '.mood // "sunny"') || MOOD="sunny"
-          echo "{ \"weather\": \"$MOOD\" }" > static/mood.json
-          echo "Mood fetched: $MOOD"
-
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.173.0'  # pinned: 'latest' breaks the build when Hugo removes APIs
           # extended: true
 
       - name: Build
         run: hugo --minify --ignoreCache
 
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         if: github.ref == 'refs/heads/main'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
