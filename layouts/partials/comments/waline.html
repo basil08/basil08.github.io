@@ -1,0 +1,56 @@
+{{- /* Waline: self-hosted on Vercel + Neon. No account needed to comment.
+       Moderation: <serverURL>/ui. The client is ~117KB gzipped, so it is only
+       fetched once the reader gets near the comments. Colours come from the
+       site's own custom properties (assets/css/custom.css), so the widget
+       follows the light/dark switch without any script. */ -}}
+{{ $server := .Site.Params.comments.waline.serverURL | strings.TrimSuffix "/" }}
+{{ $cdn := "https://unpkg.com/@waline/client@3.18.0/dist" }}
+<section class="comments">
+  <h2>Comments</h2>
+  <div id="waline"></div>
+  <noscript>Comments need JavaScript.</noscript>
+  <script>
+    (function () {
+      var el = document.getElementById('waline');
+      var loaded = false;
+
+      function load() {
+        if (loaded) return;
+        loaded = true;
+
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = {{ printf "%s/waline.css" $cdn }};
+        css.integrity = 'sha384-yesRabmiuGv/Z3xiBjuxYToC8f1QseUDH2GEdJykIhdAStzw9yoOslJYv4Vo6PxP';
+        css.crossOrigin = 'anonymous';
+        document.head.appendChild(css);
+
+        import({{ printf "%s/waline.js" $cdn }}).then(function (waline) {
+          waline.init({
+            el: el,
+            serverURL: {{ $server }},
+            path: {{ .RelPermalink }},
+            lang: 'en',
+            requiredMeta: ['nick'],
+            // Off: these pull in third-party images, or store uploads as
+            // base64 in the comments database.
+            emoji: false,
+            search: false,
+            imageUploader: false
+          });
+        }).catch(function () {
+          el.textContent = 'Comments could not be loaded.';
+        });
+      }
+
+      if (!('IntersectionObserver' in window)) return load();
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) {
+          io.disconnect();
+          load();
+        }
+      }, { rootMargin: '600px 0px' });
+      io.observe(el.parentNode);
+    })();
+  </script>
+</section>

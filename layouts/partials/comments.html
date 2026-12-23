@@ -1,16 +1,16 @@
 {{- /* Dispatches to whichever comment backend is configured.
-       params.comments.provider: "cusdis" | "none"
+       params.comments.provider: "waline" | "none"
 
-       Cusdis needs an app id; without one the build warns and renders no
+       Waline needs a server URL; without one the build warns and renders no
        comments. */ -}}
 {{ $c := .Site.Params.comments }}
 {{ if and $c (ne .Params.comments false) }}
   {{ $provider := $c.provider | default "none" }}
-  {{ if eq $provider "cusdis" }}
-    {{ if $c.cusdis.appId }}
-      {{ partial "comments/cusdis.html" . }}
+  {{ if eq $provider "waline" }}
+    {{ if $c.waline.serverURL }}
+      {{ partial "comments/waline.html" . }}
     {{ else }}
-      {{ warnf "comments: provider is cusdis but params.comments.cusdis.appId is empty -- comments are disabled" }}
+      {{ warnf "comments: provider is waline but params.comments.waline.serverURL is empty -- comments are disabled" }}
     {{ end }}
   {{ end }}
 {{ end }}

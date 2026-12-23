@@ -103,15 +103,14 @@ description = "Basil Labib is an AI safety researcher (IIT Delhi CS, M.Tech) wri
     hideSitemap = false
 
   # --- Comments ---
-  # provider: "cusdis" | "none"
-  # cusdis  -- no visitor account needed, ~5KB embed. Sign up at https://cusdis.com
-  #            (or self-host), then paste the app id below.
+  # provider: "waline" | "none"
+  # waline -- self-hosted on Vercel + Neon; no visitor account needed.
+  #           Moderate at <serverURL>/ui. Secrets live in Vercel, not here.
   [params.comments]
-    provider = "none"  # cusdis.com is down (Dec 2026); moving to self-hosted Waline
+    provider = "waline"
 
-    [params.comments.cusdis]
-      host = "https://cusdis.com"
-      appId = "b1dda480-5fa6-47a6-880b-168ec5bf0c12"
+    [params.comments.waline]
+      serverURL = "https://blog-comments-blush.vercel.app"
 
 [privacy]
   [privacy.googleAnalytics]

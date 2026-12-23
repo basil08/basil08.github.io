@@ -20,7 +20,7 @@ submodule at `themes/hugo-bearneo` and is never edited in place.
 | `layouts/partials/custom_head.html` | Theme extension point: analytics, `assets/css/custom.css`, MathJax. |
 | `layouts/partials/header.html` | Theme header plus the light/dark switch. |
 | `layouts/partials/nav.html` | Menu; lowercase "home", and without the theme's automatic `/blog` link. |
-| `layouts/partials/comments.html` | Dispatches to the configured comment backend (`comments/cusdis.html`). |
+| `layouts/partials/comments.html` | Dispatches to the configured comment backend (`comments/waline.html`). |
 | `layouts/partials/upvote.html` | Bear Blog-style page upvote, backed by Kudos. |
 | `layouts/partials/post-list.html` | Shared dated post list, used by the homepage and the series footer. |
 | `layouts/shortcodes/` | `dropcap`, `bq`, `blockquote`, `ds`, `toc`, `gist`, `spotify`, `droplets`, `mj/b`, `mj/i`. |
@@ -83,26 +83,22 @@ template, not the content, so nothing is duplicated.
 
 `params.comments.provider` selects the backend:
 
-- **`cusdis`** (currently off: cusdis.com is down) — a ~5KB embed. Visitors need no account; a nickname is
-  enough. Sign up at [cusdis.com](https://cusdis.com) (free tier) or self-host,
-  then paste the app id into `params.comments.cusdis.appId`. The widget's theme
-  follows the site's light/dark switch.
+- **`waline`** (default) — [Waline](https://waline.js.org/en/), self-hosted on
+  Vercel with a Neon Postgres database. Visitors need no account; a nickname is
+  enough. Set the server in `params.comments.waline.serverURL`; moderate at
+  `<serverURL>/ui`.
 - **`none`** — no comments.
 
-While `provider = "cusdis"` but `appId` is still empty, the build logs a warning
-and renders no comments.
+If `serverURL` is empty, the build logs a warning and renders no comments.
 Individual posts can opt out with `comments: false` in front matter.
 
-### Iframe height
+The client is loaded only when the reader nears the comments, and its version is
+pinned in `comments/waline.html`; when bumping it, update the stylesheet's
+`integrity` hash too. Colours are mapped onto the theme's custom properties in
+`assets/css/custom.css`, so it follows the light/dark switch.
 
-Cusdis builds its iframe with `style="width:100%;border:0"` and **no height**, so
-it lands on the HTML default of 150px and scrolls its own content; it also never
-posts a resize message, so nothing corrects it. Because the iframe uses `srcdoc`
-it is same-origin, so `comments/cusdis.html` measures it directly and syncs the
-outer height to the inner body, re-measuring on any DOM change (comments
-arriving, a reply form opening, the textarea being dragged, a theme switch
-rebuilding the frame). If a future Cusdis moves to a cross-origin `src`, the
-measurement bails out and the `min-height` in `assets/css/custom.css` takes over.
+Server settings (`COMMENT_AUDIT`, `SECURE_DOMAINS`, database credentials) are
+environment variables in Vercel, and need a redeploy to take effect.
 
 ## Math
 

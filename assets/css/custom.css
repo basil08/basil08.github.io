@@ -625,14 +625,39 @@ section.comments h2 {
   font-size: 1.05em;
 }
 
-/* Cusdis ships its iframe without a height, so it would otherwise sit at the
-   150px HTML default and scroll internally. The partial measures the (same
-   origin, srcdoc) frame and sets a real height; this is the floor used before
-   that lands, and the fallback if a future Cusdis goes cross-origin. */
-#cusdis_thread iframe {
-  width: 100%;
-  min-height: 340px;
-  border: 0;
+/* Waline derives these from :root, so the composite ones (border, avatar) have
+   to be restated here to pick up the overrides. */
+#waline {
+  --waline-font-size: var(--font-size-primary);
+  --waline-theme-color: var(--link-color);
+  --waline-active-color: var(--link-color);
+  --waline-badge-color: var(--link-color);
+  --waline-color: var(--text-color-primary);
+  --waline-white: var(--bg-color-primary);
+  --waline-bg-color: var(--bg-color-primary);
+  --waline-bg-color-light: var(--bg-color-secondary);
+  --waline-bg-color-hover: var(--bg-color-secondary);
+  --waline-info-bg-color: var(--bg-color-secondary);
+  --waline-disable-bg-color: var(--bg-color-secondary);
+  --waline-disable-color: var(--text-color-tertiary);
+  --waline-bq-color: var(--border-color);
+  --waline-dark-grey: var(--text-color-secondary);
+  --waline-light-grey: var(--text-color-tertiary);
+  --waline-info-color: var(--text-color-tertiary);
+  --waline-info-font-size: 0.75em;
+  --waline-border-color: var(--border-color);
+  --waline-border: 1px solid var(--waline-border-color);
+  --waline-avatar-size: 2.5rem;
+  --waline-m-avatar-size: 2rem;
+}
+
+/* Waline's own "N Comments" title repeats the section heading; keep the count
+   but set it as a label. */
+#waline .wl-count,
+#waline .wl-count .wl-num {
+  font-size: var(--font-size-secondary);
+  font-weight: 400;
+  color: var(--text-color-tertiary);
 }
 
 /* --- Side table of contents ----------------------------------------- */
