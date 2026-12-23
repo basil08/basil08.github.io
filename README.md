@@ -20,7 +20,7 @@ submodule at `themes/hugo-bearneo` and is never edited in place.
 | `layouts/partials/custom_head.html` | Theme extension point: analytics, `assets/css/custom.css`, MathJax. |
 | `layouts/partials/header.html` | Theme header plus the light/dark switch. |
 | `layouts/partials/nav.html` | Menu; lowercase "home", and without the theme's automatic `/blog` link. |
-| `layouts/partials/comments.html` | Dispatches to the configured comment backend (`comments/cusdis.html`, `comments/gitalk.html`). |
+| `layouts/partials/comments.html` | Dispatches to the configured comment backend (`comments/cusdis.html`). |
 | `layouts/partials/upvote.html` | Bear Blog-style page upvote, backed by Kudos. |
 | `layouts/partials/post-list.html` | Shared dated post list, used by the homepage and the series footer. |
 | `layouts/shortcodes/` | `dropcap`, `bq`, `blockquote`, `ds`, `toc`, `gist`, `spotify`, `droplets`, `mj/b`, `mj/i`. |
@@ -83,16 +83,14 @@ template, not the content, so nothing is duplicated.
 
 `params.comments.provider` selects the backend:
 
-- **`cusdis`** (default) — a ~5KB embed. Visitors need no account; a nickname is
+- **`cusdis`** (currently off: cusdis.com is down) — a ~5KB embed. Visitors need no account; a nickname is
   enough. Sign up at [cusdis.com](https://cusdis.com) (free tier) or self-host,
   then paste the app id into `params.comments.cusdis.appId`. The widget's theme
   follows the site's light/dark switch.
-- **`gitalk`** — comments stored as GitHub issues. Commenters must sign in to
-  GitHub.
 - **`none`** — no comments.
 
 While `provider = "cusdis"` but `appId` is still empty, the build logs a warning
-and falls back to gitalk, so comments never silently vanish from the site.
+and renders no comments.
 Individual posts can opt out with `comments: false` in front matter.
 
 ### Iframe height
