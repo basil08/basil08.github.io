@@ -24,7 +24,7 @@ toc: false
 
 - **HawthorneBench: A Multi-Agent Adversarial Benchmark for Measuring the Hawthorne Effect in LLMs.**<br>
   Snehasis Mukhopadhyay, **Basil Labib**, Sai Sasank Y, Jayat Joshi, Varun Agrawal.<br>
-  *ANTHROLOGOS Workshop @ AAAI 2027.*
+  *ANTHROLOGOS Workshop @ AAAI 2027.* [[Preprint](https://arxiv.org/abs/2612.38990)]
 
 - **Kerckhoffs for Honeypots: Scripts Can Pass as AI Agents.**<br>
   Kartikeya Sharma, **Basil Labib**, Sai Sasank Y, Jayat Joshi, Varun Agrawal.<br>
