@@ -40,7 +40,7 @@ toc: false
 
 - **Towards Measuring Secure Agent Deployment In The Indian Institutional Context.**<br>
   **Basil Labib**, Sai Sasank Yadati.<br>
-  *GlobalSouthAI Workshop, NeurIPS 2026.*
+  *GlobalSouthAI Workshop, NeurIPS 2026.* [[Preprint](https://arxiv.org/abs/2612.44360)]
 
 - **Replacing Max-Min with Posterior Weighting: Sharper Causal Intervals Under Graph Uncertainty.**<br>
   **Basil Labib**.<br>
