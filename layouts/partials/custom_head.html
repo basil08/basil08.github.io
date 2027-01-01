@@ -17,6 +17,10 @@
 {{ partial "analytics-gtag.html" . }}
 {{ end }}
 
+{{/* Fonts used above the fold on every page. */}}
+<link rel="preload" href="{{ "fonts/inter.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/hanken-grotesk-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+
 {{/* Site styles layered on top of the Bear Neo stylesheet. */}}
 {{ $css := resources.Get "css/custom.css" }}
 {{ with $css }}
